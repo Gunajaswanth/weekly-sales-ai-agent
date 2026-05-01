@@ -1,0 +1,57 @@
+Date,Item Name,SKU,Category,Qty,Retail Price,Unit Cost,Vendor
+2026-04-21,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,24,34.99,18.50,Beam Suntory
+2026-04-21,Grey Goose Vodka 750ml,SKU-002,Vodka,18,39.99,21.00,Bacardi USA
+2026-04-21,Heineken 6-Pack,SKU-003,Beer,55,11.99,6.50,Heineken USA
+2026-04-21,Caymus Cabernet 750ml,SKU-004,Wine,8,89.99,52.00,Wagner Family
+2026-04-21,Patron Silver Tequila 750ml,SKU-005,Tequila,15,49.99,28.00,Bacardi USA
+2026-04-21,Bud Light 12-Pack,SKU-006,Beer,72,16.99,9.00,Anheuser-Busch
+2026-04-21,Meiomi Pinot Noir 750ml,SKU-007,Wine,12,19.99,10.50,The Wine Group
+2026-04-21,Jack Daniel's 1L,SKU-008,Whiskey,30,39.99,20.00,Brown-Forman
+2026-04-22,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,20,34.99,18.50,Beam Suntory
+2026-04-22,Grey Goose Vodka 750ml,SKU-002,Vodka,14,39.99,21.00,Bacardi USA
+2026-04-22,Heineken 6-Pack,SKU-003,Beer,48,11.99,6.50,Heineken USA
+2026-04-22,Caymus Cabernet 750ml,SKU-004,Wine,5,89.99,52.00,Wagner Family
+2026-04-22,Patron Silver Tequila 750ml,SKU-005,Tequila,10,49.99,28.00,Bacardi USA
+2026-04-22,Bud Light 12-Pack,SKU-006,Beer,65,16.99,9.00,Anheuser-Busch
+2026-04-22,Meiomi Pinot Noir 750ml,SKU-007,Wine,9,19.99,10.50,The Wine Group
+2026-04-22,Jack Daniel's 1L,SKU-008,Whiskey,25,39.99,20.00,Brown-Forman
+2026-04-23,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,18,34.99,18.50,Beam Suntory
+2026-04-23,Grey Goose Vodka 750ml,SKU-002,Vodka,22,39.99,21.00,Bacardi USA
+2026-04-23,Heineken 6-Pack,SKU-003,Beer,60,11.99,6.50,Heineken USA
+2026-04-23,Caymus Cabernet 750ml,SKU-004,Wine,3,89.99,52.00,Wagner Family
+2026-04-23,Patron Silver Tequila 750ml,SKU-005,Tequila,12,49.99,28.00,Bacardi USA
+2026-04-23,Bud Light 12-Pack,SKU-006,Beer,80,16.99,9.00,Anheuser-Busch
+2026-04-23,Meiomi Pinot Noir 750ml,SKU-007,Wine,6,19.99,10.50,The Wine Group
+2026-04-23,Jack Daniel's 1L,SKU-008,Whiskey,35,39.99,20.00,Brown-Forman
+2026-04-24,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,22,34.99,18.50,Beam Suntory
+2026-04-24,Grey Goose Vodka 750ml,SKU-002,Vodka,16,39.99,21.00,Bacardi USA
+2026-04-24,Heineken 6-Pack,SKU-003,Beer,70,11.99,6.50,Heineken USA
+2026-04-24,Caymus Cabernet 750ml,SKU-004,Wine,4,89.99,52.00,Wagner Family
+2026-04-24,Patron Silver Tequila 750ml,SKU-005,Tequila,8,49.99,28.00,Bacardi USA
+2026-04-24,Bud Light 12-Pack,SKU-006,Beer,90,16.99,9.00,Anheuser-Busch
+2026-04-24,Meiomi Pinot Noir 750ml,SKU-007,Wine,7,19.99,10.50,The Wine Group
+2026-04-24,Jack Daniel's 1L,SKU-008,Whiskey,28,39.99,20.00,Brown-Forman
+2026-04-25,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,26,34.99,18.50,Beam Suntory
+2026-04-25,Grey Goose Vodka 750ml,SKU-002,Vodka,20,39.99,21.00,Bacardi USA
+2026-04-25,Heineken 6-Pack,SKU-003,Beer,85,11.99,6.50,Heineken USA
+2026-04-25,Caymus Cabernet 750ml,SKU-004,Wine,6,89.99,52.00,Wagner Family
+2026-04-25,Patron Silver Tequila 750ml,SKU-005,Tequila,18,49.99,28.00,Bacardi USA
+2026-04-25,Bud Light 12-Pack,SKU-006,Beer,110,16.99,9.00,Anheuser-Busch
+2026-04-25,Meiomi Pinot Noir 750ml,SKU-007,Wine,10,19.99,10.50,The Wine Group
+2026-04-25,Jack Daniel's 1L,SKU-008,Whiskey,40,39.99,20.00,Brown-Forman
+2026-04-26,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,28,34.99,18.50,Beam Suntory
+2026-04-26,Grey Goose Vodka 750ml,SKU-002,Vodka,24,39.99,21.00,Bacardi USA
+2026-04-26,Heineken 6-Pack,SKU-003,Beer,95,11.99,6.50,Heineken USA
+2026-04-26,Caymus Cabernet 750ml,SKU-004,Wine,2,89.99,52.00,Wagner Family
+2026-04-26,Patron Silver Tequila 750ml,SKU-005,Tequila,20,49.99,28.00,Bacardi USA
+2026-04-26,Bud Light 12-Pack,SKU-006,Beer,120,16.99,9.00,Anheuser-Busch
+2026-04-26,Meiomi Pinot Noir 750ml,SKU-007,Wine,4,19.99,10.50,The Wine Group
+2026-04-26,Jack Daniel's 1L,SKU-008,Whiskey,45,39.99,20.00,Brown-Forman
+2026-04-27,Maker's Mark Bourbon 750ml,SKU-001,Whiskey,30,34.99,18.50,Beam Suntory
+2026-04-27,Grey Goose Vodka 750ml,SKU-002,Vodka,18,39.99,21.00,Bacardi USA
+2026-04-27,Heineken 6-Pack,SKU-003,Beer,100,11.99,6.50,Heineken USA
+2026-04-27,Caymus Cabernet 750ml,SKU-004,Wine,1,89.99,52.00,Wagner Family
+2026-04-27,Patron Silver Tequila 750ml,SKU-005,Tequila,22,49.99,28.00,Bacardi USA
+2026-04-27,Bud Light 12-Pack,SKU-006,Beer,130,16.99,9.00,Anheuser-Busch
+2026-04-27,Meiomi Pinot Noir 750ml,SKU-007,Wine,3,19.99,10.50,The Wine Group
+2026-04-27,Jack Daniel's 1L,SKU-008,Whiskey,50,39.99,20.00,Brown-Forman

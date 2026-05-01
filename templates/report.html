@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; color: #1e293b; }
+
+  /* ---- Header ---- */
+  .header { background: #1e3a5f; color: white; padding: 22px 32px 18px; }
+  .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .header .subtitle { font-size: 12px; opacity: 0.85; }
+
+  /* ---- KPI Cards ---- */
+  .kpi-grid { display: flex; flex-wrap: wrap; gap: 12px; padding: 20px 32px 0; }
+  .kpi-card {
+    flex: 1 1 140px; background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 8px; padding: 12px 16px; text-align: center;
+  }
+  .kpi-card .label { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: .5px; }
+  .kpi-card .value { font-size: 18px; font-weight: 700; color: #2563eb; margin-top: 4px; }
+
+  /* ---- Sections ---- */
+  .section { padding: 18px 32px 0; page-break-inside: avoid; }
+  .section h2 {
+    font-size: 14px; font-weight: 700; color: #1e3a5f;
+    border-bottom: 2px solid #2563eb; padding-bottom: 4px; margin-bottom: 10px;
+  }
+
+  /* ---- Tables ---- */
+  table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 8px; }
+  thead tr { background: #2563eb; color: white; }
+  thead th { padding: 6px 8px; text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #f1f5f9; }
+  tbody td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; }
+
+  /* ---- Charts ---- */
+  .chart-row { display: flex; gap: 16px; padding: 18px 32px 0; }
+  .chart-box { flex: 1; }
+  .chart-box img { width: 100%; border-radius: 6px; border: 1px solid #e2e8f0; }
+
+  /* ---- AI section ---- */
+  .ai-section { padding: 18px 32px; background: #f0f9ff; margin: 18px 32px 0; border-radius: 8px; border: 1px solid #bae6fd; }
+  .ai-section h2 { font-size: 15px; color: #0369a1; margin-bottom: 12px; }
+  .ai-sub { margin-bottom: 14px; }
+  .ai-sub h3 { font-size: 12px; font-weight: 700; color: #1e3a5f; margin-bottom: 6px; }
+  .ai-sub p, .ai-sub li { font-size: 11px; line-height: 1.6; color: #334155; }
+  .ai-sub ul { padding-left: 16px; }
+  .ai-error { color: #dc2626; font-style: italic; padding: 0 32px; }
+
+  /* ---- Footer ---- */
+  .footer { text-align: center; padding: 18px; font-size: 9px; color: #94a3b8; margin-top: 24px; border-top: 1px solid #e2e8f0; }
+
+  @page { margin: 0.5cm; size: A4; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>Weekly Sales Report — {{ store_name }}</h1>
+  <div class="subtitle">Period: {{ kpis.date_from }} to {{ kpis.date_to }} &nbsp;|&nbsp; {{ kpis.days_in_period }} days</div>
+</div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="label">Total Revenue</div>
+    <div class="value">${{ "{:,.0f}".format(kpis.total_revenue) }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Units Sold</div>
+    <div class="value">{{ "{:,}".format(kpis.total_units) }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Unique Items</div>
+    <div class="value">{{ kpis.unique_items }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Avg Margin</div>
+    <div class="value">{% if kpis.avg_margin_pct is not none %}{{ "%.1f"|format(kpis.avg_margin_pct) }}%{% else %}N/A{% endif %}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Top Category</div>
+    <div class="value" style="font-size:14px;">{{ kpis.top_category }}</div>
+  </div>
+</div>
+
+<!-- Charts -->
+{% if charts %}
+<div class="chart-row">
+  {% if charts.top_performers %}
+  <div class="chart-box">
+    <img src="{{ charts.top_performers }}" alt="Top Performers Chart">
+  </div>
+  {% endif %}
+  {% if charts.category_pie %}
+  <div class="chart-box" style="max-width:40%;">
+    <img src="{{ charts.category_pie }}" alt="Category Breakdown">
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- Top Performers -->
+<div class="section">
+  <h2>Top Performers</h2>
+  {{ top_table | safe }}
+</div>
+
+<!-- Restock Alerts -->
+<div class="section">
+  <h2>Restock Alerts</h2>
+  {{ restock_table | safe }}
+</div>
+
+<!-- Slow Movers -->
+<div class="section">
+  <h2>Slow Movers</h2>
+  {{ slow_table | safe }}
+</div>
+
+<!-- Category Breakdown -->
+<div class="section">
+  <h2>Category Breakdown</h2>
+  {{ category_table | safe }}
+</div>
+
+<!-- AI Recommendations -->
+{% if ai_error %}
+<p class="ai-error">AI analysis unavailable: {{ ai_error }}</p>
+{% elif ai_sections %}
+<div class="ai-section">
+  <h2>AI-Powered Recommendations</h2>
+
+  {% if ai_sections.executive_summary %}
+  <div class="ai-sub">
+    <h3>Executive Summary</h3>
+    <p>{{ ai_sections.executive_summary | replace('\n', '<br>') | safe }}</p>
+  </div>
+  {% endif %}
+
+  {% if ai_sections.restock_recommendations %}
+  <div class="ai-sub">
+    <h3>Top 3 Restock Recommendations</h3>
+    <p>{{ ai_sections.restock_recommendations | replace('\n', '<br>') | safe }}</p>
+  </div>
+  {% endif %}
+
+  {% if ai_sections.slow_mover_actions %}
+  <div class="ai-sub">
+    <h3>Slow Mover Actions</h3>
+    <p>{{ ai_sections.slow_mover_actions | replace('\n', '<br>') | safe }}</p>
+  </div>
+  {% endif %}
+
+  {% if ai_sections.margin_concerns %}
+  <div class="ai-sub">
+    <h3>Margin Concerns</h3>
+    <p>{{ ai_sections.margin_concerns | replace('\n', '<br>') | safe }}</p>
+  </div>
+  {% endif %}
+
+  {% if ai_sections.strategic_recommendations %}
+  <div class="ai-sub">
+    <h3>Strategic Recommendations</h3>
+    <p>{{ ai_sections.strategic_recommendations | replace('\n', '<br>') | safe }}</p>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="footer">
+  Generated by Weekly Sales AI Agent &nbsp;|&nbsp; {{ kpis.date_from }} – {{ kpis.date_to }}
+</div>
+
+</body>
+</html>
